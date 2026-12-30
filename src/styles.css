@@ -39,6 +39,13 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  --font-sans: "Sofia Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --color-best: var(--best);
+  --color-best-foreground: var(--best-foreground);
+  --color-uber: var(--uber);
+  --color-cabify: var(--cabify);
+  --color-didi: var(--didi);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -76,25 +83,25 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --background: oklch(0.968 0.012 155);
+  --foreground: oklch(0.215 0.03 165);
+  --card: oklch(0.993 0.004 155);
+  --card-foreground: oklch(0.215 0.03 165);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
+  --primary: oklch(0.43 0.1 160);
+  --primary-foreground: oklch(0.985 0.01 155);
+  --secondary: oklch(0.93 0.018 155);
+  --secondary-foreground: oklch(0.215 0.03 165);
+  --muted: oklch(0.915 0.018 155);
+  --muted-foreground: oklch(0.445 0.025 165);
+  --accent: oklch(0.925 0.045 150);
+  --accent-foreground: oklch(0.215 0.03 165);
+  --destructive: oklch(0.5 0.19 27);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.85 0.022 155);
+  --input: oklch(0.85 0.022 155);
+  --ring: oklch(0.43 0.1 160);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -108,6 +115,11 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --best: oklch(0.89 0.19 140);
+  --best-foreground: oklch(0.215 0.03 165);
+  --uber: oklch(0.2 0 0);
+  --cabify: oklch(0.5 0.24 290);
+  --didi: oklch(0.7 0.185 48);
 }
 
 .dark {
@@ -154,5 +166,62 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+}
+
+/* Trip form: pickup dot, line and destination square down the left edge. */
+.trip-box::before {
+  content: "";
+  position: absolute;
+  left: 1.1875rem;
+  top: 2.75rem;
+  bottom: 2.25rem;
+  width: 0.625rem;
+  background:
+    radial-gradient(circle at 50% 0.3125rem, var(--primary) 0.3125rem, transparent 0.34rem)
+      no-repeat,
+    linear-gradient(var(--foreground), var(--foreground)) bottom / 0.625rem 0.625rem no-repeat,
+    linear-gradient(var(--foreground), var(--foreground)) center / 2px calc(100% - 1.75rem)
+      no-repeat;
+}
+
+.fare-bar {
+  transition: width 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Map */
+.leaflet-container {
+  background: var(--muted);
+  font: inherit;
+}
+.leaflet-tile-pane {
+  filter: saturate(0.35) contrast(0.92) brightness(1.05);
+}
+.map-pin {
+  border: 4px solid var(--card);
+  box-shadow: 0 0 0 2px var(--foreground);
+}
+.map-pin-from {
+  border-radius: 50%;
+  background: var(--primary);
+}
+.map-pin-to {
+  background: var(--foreground);
+}
+.map-route {
+  stroke: var(--primary);
+}
+.map-route-case {
+  stroke: var(--card);
+}
+.map-country {
+  fill: var(--primary);
+  fill-opacity: 0.9;
+  stroke: var(--card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fare-bar {
+    transition: none;
   }
 }

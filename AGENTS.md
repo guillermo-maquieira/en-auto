@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project decisions
+
+- Fare rates and their sources live in `src/lib/fares/data.ts`; the calculation in `src/lib/fares/estimate.ts` stays free of UI and network code, so it can be tested against published prices.
+- Every rate carries its basis and source link, because the UI must tell riders how solid each estimate is.
+- Address search and routing call keyless OpenStreetMap services (Photon, OSRM) from the browser: the comparison is public with no sign-in, so a billed maps key must not sit behind an open endpoint.
