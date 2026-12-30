@@ -2,18 +2,20 @@ import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { COUNTRIES } from "@/lib/fares/data";
-import type { Place } from "@/lib/places";
+import { COPY, type Language } from "@/lib/i18n";
+import { placeName, type Place } from "@/lib/places";
 
 interface Props {
   from: Place | null;
   to: Place | null;
   path?: [number, number][] | undefined;
+  language: Language;
 }
 
 const pin = (kind: "from" | "to") =>
   L.divIcon({ className: `map-pin map-pin-${kind}`, iconSize: [20, 20] });
 
-export default function RouteMap({ from, to, path }: Props) {
+export default function RouteMap({ from, to, path, language }: Props) {
   const node = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const layer = useRef<L.LayerGroup | null>(null);
@@ -64,12 +66,18 @@ export default function RouteMap({ from, to, path }: Props) {
     ] as const) {
       if (!place) continue;
       points.push([place.lat, place.lon]);
-      L.marker([place.lat, place.lon], { icon: pin(kind), alt: place.name, keyboard: false })
-        .bindTooltip(place.name)
+      L.marker([place.lat, place.lon], {
+        icon: pin(kind),
+        alt: placeName(place, language),
+        keyboard: false,
+      })
+        .bindTooltip(placeName(place, language))
         .addTo(g);
     }
     m.fitBounds(L.latLngBounds([...points, ...(path ?? [])]), { padding: [48, 48], maxZoom: 15 });
-  }, [from, to, path]);
+  }, [from, to, path, language]);
 
-  return <div ref={node} className="size-full" role="region" aria-label="Trip map" />;
+  return (
+    <div ref={node} className="size-full" role="region" aria-label={COPY[language].mapLabel} />
+  );
 }

@@ -1,9 +1,13 @@
+import type { Language } from "@/lib/i18n";
+
 export interface Place {
   lat: number;
   lon: number;
   name: string;
   detail: string;
   countryCode: string;
+  nameEs?: string;
+  detailEs?: string;
 }
 
 export interface DrivingRoute {
@@ -59,8 +63,13 @@ async function photon(path: string, signal?: AbortSignal): Promise<Place[]> {
   );
 }
 
-export function searchPlaces(query: string, near?: Place | null, signal?: AbortSignal) {
-  const params = new URLSearchParams({ q: query, limit: "6", lang: "en" });
+export function searchPlaces(
+  query: string,
+  near?: Place | null,
+  signal?: AbortSignal,
+  language: Language = "en",
+) {
+  const params = new URLSearchParams({ q: query, limit: "6", lang: language });
   if (near) {
     params.set("lat", String(near.lat));
     params.set("lon", String(near.lon));
@@ -68,8 +77,12 @@ export function searchPlaces(query: string, near?: Place | null, signal?: AbortS
   return photon(`/api/?${params}`, signal);
 }
 
-export async function placeAt(lat: number, lon: number): Promise<Place | null> {
-  const [place] = await photon(`/reverse?lat=${lat}&lon=${lon}&lang=en`);
+export async function placeAt(
+  lat: number,
+  lon: number,
+  language: Language = "en",
+): Promise<Place | null> {
+  const [place] = await photon(`/reverse?lat=${lat}&lon=${lon}&lang=${language}`);
   return place ? { ...place, lat, lon } : null;
 }
 
@@ -110,3 +123,9 @@ export async function drivingRoute(
   }
   throw failure;
 }
+
+export const placeName = (place: Place, language: Language): string =>
+  language === "es" ? (place.nameEs ?? place.name) : place.name;
+
+export const placeDetail = (place: Place, language: Language): string =>
+  language === "es" ? (place.detailEs ?? place.detail) : place.detail;

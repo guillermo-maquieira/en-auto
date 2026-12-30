@@ -8,6 +8,7 @@
  * - DiDi publishes no rates. Its rates come from side-by-side price checks with Uber.
  */
 export const RATES_CHECKED = "30 December 2026";
+export const RATES_CHECKED_ES = "30 de diciembre de 2026";
 
 export type AppId = "uber" | "cabify" | "didi";
 /** published: company figures. compared: side-by-side checks. rough: thin or indirect evidence. */
@@ -44,6 +45,8 @@ export interface City {
 export interface Country {
   code: string;
   name: string;
+  /** Representative IANA timezone used by the live demand calculator. */
+  timeZone: string;
   currency: string;
   center: [number, number];
   /** Typical city driving time compared with an empty road. */
@@ -197,6 +200,7 @@ function auDidi(rate: Rate): Tariff {
 export const COUNTRIES: Country[] = [
   {
     code: "AR",
+    timeZone: "America/Argentina/Buenos_Aires",
     name: "Argentina",
     currency: "ARS",
     center: [-34.6, -58.4],
@@ -246,6 +250,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "AU",
+    timeZone: "Australia/Sydney",
     name: "Australia",
     currency: "AUD",
     center: [-33.87, 151.2],
@@ -261,6 +266,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "BR",
+    timeZone: "America/Sao_Paulo",
     name: "Brazil",
     currency: "BRL",
     center: [-23.55, -46.63],
@@ -280,6 +286,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "CL",
+    timeZone: "America/Santiago",
     name: "Chile",
     currency: "CLP",
     center: [-33.45, -70.66],
@@ -334,6 +341,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "CO",
+    timeZone: "America/Bogota",
     name: "Colombia",
     currency: "COP",
     center: [4.65, -74.1],
@@ -369,6 +377,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "CR",
+    timeZone: "America/Costa_Rica",
     name: "Costa Rica",
     currency: "CRC",
     center: [9.93, -84.08],
@@ -395,6 +404,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "DO",
+    timeZone: "America/Santo_Domingo",
     name: "Dominican Republic",
     currency: "DOP",
     center: [18.48, -69.93],
@@ -421,6 +431,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "EC",
+    timeZone: "America/Guayaquil",
     name: "Ecuador",
     currency: "USD",
     center: [-0.18, -78.47],
@@ -439,6 +450,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "EG",
+    timeZone: "Africa/Cairo",
     name: "Egypt",
     currency: "EGP",
     center: [30.04, 31.24],
@@ -457,6 +469,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "JP",
+    timeZone: "Asia/Tokyo",
     name: "Japan",
     currency: "JPY",
     center: [35.68, 139.76],
@@ -481,6 +494,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "MX",
+    timeZone: "America/Mexico_City",
     name: "Mexico",
     currency: "MXN",
     center: [19.41, -99.16],
@@ -499,6 +513,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "NZ",
+    timeZone: "Pacific/Auckland",
     name: "New Zealand",
     currency: "NZD",
     center: [-36.85, 174.76],
@@ -509,6 +524,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "PA",
+    timeZone: "America/Panama",
     name: "Panama",
     currency: "USD",
     center: [8.98, -79.52],
@@ -527,6 +543,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "PE",
+    timeZone: "America/Lima",
     name: "Peru",
     currency: "PEN",
     center: [-12.09, -77.04],
@@ -558,6 +575,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "ES",
+    timeZone: "Europe/Madrid",
     name: "Spain",
     currency: "EUR",
     center: [40.42, -3.7],
@@ -600,6 +618,7 @@ export const COUNTRIES: Country[] = [
   },
   {
     code: "UY",
+    timeZone: "America/Montevideo",
     name: "Uruguay",
     currency: "UYU",
     center: [-34.9, -56.16],

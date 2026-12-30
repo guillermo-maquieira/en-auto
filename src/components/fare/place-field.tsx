@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { LocateFixed, X } from "lucide-react";
 import { getCountry } from "@/lib/fares/data";
-import { placeAt, searchPlaces, type Place } from "@/lib/places";
+import { COPY, type Language } from "@/lib/i18n";
+import { placeAt, placeDetail, placeName, searchPlaces, type Place } from "@/lib/places";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -11,11 +12,13 @@ interface Props {
   near?: Place | null;
   onChange: (place: Place | null) => void;
   locate?: boolean;
+  language: Language;
 }
 
 type Status = "idle" | "loading" | "done" | "error";
 
-export function PlaceField({ label, placeholder, value, near, onChange, locate }: Props) {
+export function PlaceField({ label, placeholder, value, near, onChange, locate, language }: Props) {
+  const t = COPY[language];
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [text, setText] = useState("");
@@ -32,7 +35,7 @@ export function PlaceField({ label, placeholder, value, near, onChange, locate }
     const abort = new AbortController();
     const timer = setTimeout(() => {
       setStatus("loading");
-      searchPlaces(query, near, abort.signal)
+      searchPlaces(query, near, abort.signal, language)
         .then((places) => {
           setResults(places);
           setActive(0);
@@ -46,7 +49,7 @@ export function PlaceField({ label, placeholder, value, near, onChange, locate }
       clearTimeout(timer);
       abort.abort();
     };
-  }, [query, typing, near]);
+  }, [query, typing, near, language]);
 
   const pick = (place: Place) => {
     onChange(place);
@@ -58,7 +61,7 @@ export function PlaceField({ label, placeholder, value, near, onChange, locate }
 
   const useMyLocation = () => {
     if (!navigator.geolocation) {
-      setNotice("Your browser cannot share a location. Type an address instead.");
+      setNotice(t.locationUnsupported);
       return;
     }
     setLocating(true);
@@ -66,25 +69,29 @@ export function PlaceField({ label, placeholder, value, near, onChange, locate }
     navigator.geolocation.getCurrentPosition(
       async ({ coords }) => {
         try {
-          const place = await placeAt(coords.latitude, coords.longitude);
+          const place = await placeAt(coords.latitude, coords.longitude, language);
           if (place) pick({ ...place, name: place.name });
-          else setNotice("No address found here. Type one instead.");
+          else setNotice(t.noAddress);
         } catch {
-          setNotice("Could not look up your address. Type one instead.");
+          setNotice(t.addressLookupFailed);
         } finally {
           setLocating(false);
         }
       },
       () => {
         setLocating(false);
-        setNotice("Location access was refused. Type an address instead.");
+        setNotice(t.locationRefused);
       },
       { timeout: 10000 },
     );
   };
 
   const open = typing && query.length >= 3 && status !== "idle";
-  const shown = typing ? text : value ? [value.name, value.detail].filter(Boolean).join(", ") : "";
+  const shown = typing
+    ? text
+    : value
+      ? [placeName(value, language), placeDetail(value, language)].filter(Boolean).join(", ")
+      : "";
 
   return (
     <div className="relative">
@@ -134,7 +141,7 @@ export function PlaceField({ label, placeholder, value, near, onChange, locate }
         {shown ? (
           <button
             type="button"
-            aria-label={`Clear ${label.toLowerCase()}`}
+            aria-label={t.clear(label)}
             className="grid size-10 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
             onClick={() => {
               onChange(null);
@@ -149,8 +156,8 @@ export function PlaceField({ label, placeholder, value, near, onChange, locate }
         ) : locate ? (
           <button
             type="button"
-            aria-label="Use my location"
-            title="Use my location"
+            aria-label={t.useMyLocation}
+            title={t.useMyLocation}
             disabled={locating}
             className="grid size-10 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-60"
             onClick={useMyLocation}
@@ -168,21 +175,15 @@ export function PlaceField({ label, placeholder, value, near, onChange, locate }
         <ul
           id={`${id}-list`}
           role="listbox"
-          aria-label={`${label} suggestions`}
+          aria-label={t.suggestions(label)}
           className="absolute inset-x-0 top-full z-30 mt-2 max-h-80 overflow-y-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg"
         >
           {status === "loading" && results.length === 0 && (
-            <li className="px-3 py-2.5 text-muted-foreground">Searching…</li>
+            <li className="px-3 py-2.5 text-muted-foreground">{t.searching}</li>
           )}
-          {status === "error" && (
-            <li className="px-3 py-2.5 text-destructive">
-              Address search is not responding. Try again in a moment.
-            </li>
-          )}
+          {status === "error" && <li className="px-3 py-2.5 text-destructive">{t.searchError}</li>}
           {status === "done" && results.length === 0 && (
-            <li className="px-3 py-2.5 text-muted-foreground">
-              Nothing found. Try adding the city name.
-            </li>
+            <li className="px-3 py-2.5 text-muted-foreground">{t.nothingFound}</li>
           )}
           {status !== "error" &&
             results.map((place, i) => (
@@ -208,7 +209,7 @@ export function PlaceField({ label, placeholder, value, near, onChange, locate }
                   </span>
                 </span>
                 {!getCountry(place.countryCode) && (
-                  <span className="text-sm text-muted-foreground">Not covered</span>
+                  <span className="text-sm text-muted-foreground">{t.notCovered}</span>
                 )}
               </li>
             ))}

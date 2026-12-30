@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { appsIn, COUNTRIES, getCountry, type Country } from "@/lib/fares/data";
-import { compareFares, rideCost } from "@/lib/fares/estimate";
+import { compareFares, liveDemandAt, rideCost } from "@/lib/fares/estimate";
 
 const country = (code: string): Country => {
   const c = getCountry(code);
@@ -73,5 +73,13 @@ describe("Uber estimates match the averages Uber publishes", () => {
     const uber = trip(code, lat, lon, km, minutes).estimates.find((e) => e.app === "uber");
     expect(uber).toBeDefined();
     expect(Math.abs((uber?.price ?? 0) / average - 1)).toBeLessThan(0.2);
+  });
+});
+
+describe("live demand", () => {
+  it("calculates weekday rush hour using the pickup timezone", () => {
+    const live = liveDemandAt(new Date("2026-12-30T12:00:00Z"), "America/Argentina/Buenos_Aires");
+    expect(live.level).toBe("busy");
+    expect(live.localTime).toBe("09:00");
   });
 });
