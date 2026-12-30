@@ -115,6 +115,7 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  --map-water: oklch(0.855 0.014 215);
   --best: oklch(0.89 0.19 140);
   --best-foreground: oklch(0.215 0.03 165);
   --uber: oklch(0.2 0 0);
@@ -190,8 +191,9 @@
 }
 
 /* Map */
-.leaflet-container {
-  background: var(--muted);
+/* Doubled class: leaflet.css loads later with the map and would win otherwise. */
+.leaflet-container.leaflet-container {
+  background: var(--map-water);
   font: inherit;
 }
 .leaflet-tile-pane {

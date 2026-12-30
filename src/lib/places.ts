@@ -84,7 +84,7 @@ export async function drivingRoute(
   for (const router of ROUTERS) {
     try {
       const res = await fetch(
-        `${router}/${coords}?overview=simplified&geometries=geojson`,
+        `${router}/${coords}?overview=full&geometries=geojson`,
         signal ? { signal } : {},
       );
       const data = (await res.json()) as {

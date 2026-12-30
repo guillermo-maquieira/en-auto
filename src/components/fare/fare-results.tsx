@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { AppId, Basis, Country } from "@/lib/fares/data";
-import { formatFare, type Comparison, type Estimate } from "@/lib/fares/estimate";
+import { CLOSE_CALL, formatFare, type Comparison, type Estimate } from "@/lib/fares/estimate";
 import type { Place } from "@/lib/places";
 import { cn } from "@/lib/utils";
 
@@ -38,17 +38,20 @@ function verdict({ estimates, tooClose, saving }: Comparison, currency: string) 
   const [first, second] = estimates;
   const last = estimates[estimates.length - 1];
   if (!first || !second || !last) return { title: "", text: "" };
-  if (tooClose)
+  if (tooClose) {
+    const tied = estimates.filter((e) => (e.price - first.price) / e.price < CLOSE_CALL);
+    const names = tied.map((e) => e.name);
     return {
       title: "Too close to call",
-      text: `${first.name} and ${second.name} should cost about the same. Check both before you book.`,
+      text: `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]} should cost about the same. Check ${tied.length > 2 ? "all of them" : "both"} before you book.`,
     };
+  }
   const unsure = first.tariff.basis === "rough" || second.tariff.basis === "rough";
   return {
     title: unsure ? `${first.name} may be cheapest` : `${first.name} looks cheapest`,
     text: unsure
-      ? `About ${formatFare(saving, currency)} less than ${last.name}, but local price data is thin. Check both.`
-      : `About ${formatFare(saving, currency)} less than ${last.name} for this trip.`,
+      ? `About ${formatFare(Number(saving.toPrecision(2)), currency)} less than ${last.name}, but local price data is thin. Check both.`
+      : `About ${formatFare(Number(saving.toPrecision(2)), currency)} less than ${last.name} for this trip.`,
   };
 }
 
