@@ -81,13 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "En Auto" },
+      { title: "By Car" },
       {
         name: "description",
         content: "Compare estimated Uber, Cabify and DiDi fares before you ride.",
       },
-      { name: "author", content: "En Auto" },
-      { property: "og:title", content: "En Auto" },
+      { name: "author", content: "By Car" },
+      { property: "og:title", content: "By Car" },
       {
         property: "og:description",
         content: "Compare estimated Uber, Cabify and DiDi fares before you ride.",

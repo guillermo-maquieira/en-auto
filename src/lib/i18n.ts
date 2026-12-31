@@ -1,9 +1,10 @@
 export type Language = "en" | "es";
 
 const en = {
-  metaTitle: "En Auto: compare Uber, Cabify and DiDi fares",
+  metaTitle: "By Car: compare Uber, Cabify and DiDi fares",
   metaDescription:
     "Enter a pickup and destination to see estimated Uber, Cabify and DiDi fares side by side, cheapest first, in 16 countries.",
+  brand: "By Car",
   language: "Language",
   english: "English",
   spanish: "Español",
@@ -104,6 +105,7 @@ const es: Copy = {
   metaTitle: "En Auto: compara tarifas de Uber, Cabify y DiDi",
   metaDescription:
     "Ingresa un origen y un destino para ver tarifas estimadas de Uber, Cabify y DiDi lado a lado, de la más barata a la más cara, en 16 países.",
+  brand: "En Auto",
   language: "Idioma",
   english: "English",
   spanish: "Español",

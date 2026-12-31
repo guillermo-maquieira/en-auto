@@ -208,7 +208,7 @@ function Index() {
       <div className="lg:grid lg:min-h-screen lg:grid-cols-[minmax(28rem,34rem)_minmax(0,1fr)]">
         <div className="px-5 pt-5 pb-10 sm:px-8 lg:pb-16">
           <div className="flex items-center justify-between gap-4">
-            <p className="font-display text-2xl font-extrabold">En Auto</p>
+            <p className="font-display text-2xl font-extrabold">{t.brand}</p>
             <ToggleGroup
               type="single"
               value={language}
